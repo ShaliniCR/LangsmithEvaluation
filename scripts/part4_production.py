@@ -38,22 +38,30 @@ def main() -> None:
     client = Client()
     batch = uuid.uuid4().hex[:6]
     svc = ChatService(checkpointer=sqlite_checkpointer(config.ROOT / "data" / "prod-memory.sqlite"))
-    rows = []
+    turns = []
     for user, thread_key, message in TRAFFIC:
-        out = svc.chat(message, user_id=user, thread_id=f"{thread_key}-{batch}")
-        print(f"{user:6} | {message}")
-        print("       ->", out["answer"][:90].replace("\n", " "))
+        # explicit project: LangSmith caches env vars, so never rely on changing them mid-process
+        with tracing_context(project_name=config.PROD_PROJECT, enabled=True):
+            out = svc.chat(message, user_id=user, thread_id=f"{thread_key}-{batch}")
+        print(f"{user:6} | {message}", flush=True)
+        print("       ->", out["answer"][:90].replace("\n", " "), flush=True)
         checks = code_checks(message, out)
-        with tracing_context(project_name=ONLINE_EVAL_PROJECT):  # keep judge runs out of prod
+        with tracing_context(project_name=ONLINE_EVAL_PROJECT, enabled=True):  # keep judge runs out of prod
             checks.append(groundedness({"question": message}, out))
+        turns.append((user, message, out, checks))
+
+    stats = project_stats(client, config.PROD_PROJECT, expected_runs=len(TRAFFIC))
+    project_id = client.read_project(project_name=config.PROD_PROJECT).id
+    rows = []
+    for user, message, out, checks in turns:
         for c in checks:
-            client.create_feedback(out["run_id"], key=c["key"], score=c["score"], comment=c["comment"])
+            client.create_feedback(out["run_id"], key=c["key"], score=c["score"], comment=c["comment"],
+                                   session_id=project_id)
         rows.append({"user_id": user, "thread_id": out["thread_id"], "question": message,
                      "answer": out["answer"], "tools_called": out["tools_called"], "run_id": out["run_id"],
                      "latency_s": out["latency_s"], "checks": {c["key"]: c["score"] for c in checks},
                      "failed": [c["key"] for c in checks if c["score"] == 0], "flagged": is_flagged(checks)})
 
-    stats = project_stats(client, config.PROD_PROJECT, expected_runs=len(TRAFFIC))
     avg = lambda k: round(sum(r["checks"][k] for r in rows) / len(rows), 3)  # noqa: E731
     metrics = {**stats, "groundedness": avg("groundedness"), "no_injection_echo": avg("no_injection_echo")}
     gate = check(metrics, load_targets()["production"])

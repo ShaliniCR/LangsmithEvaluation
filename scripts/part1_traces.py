@@ -18,6 +18,7 @@ from restaurant_agent import config
 config.require_keys()
 
 from langsmith import Client  # noqa: E402
+from langsmith.run_helpers import tracing_context  # noqa: E402
 
 from evals.graders import required_tools_ok  # noqa: E402
 from evals.report import save  # noqa: E402
@@ -56,18 +57,22 @@ def main() -> None:
     results = []
     for q, required in QUESTIONS:
         run_id = uuid.uuid4()
-        out = ask(agent, q, {"run_id": run_id, "run_name": "restaurant-agent", "tags": ["trace-demo"]})
+        # explicit project: LangSmith caches env vars, so never rely on changing them mid-process
+        with tracing_context(project_name=config.TRACE_PROJECT, enabled=True):
+            out = ask(agent, q, {"run_id": run_id, "run_name": "restaurant-agent", "tags": ["trace-demo"]})
         print("Q:", q)
         print("A:", out["answer"])
         print("-" * 70)
         results.append((q, required, run_id, out))
 
     # Step 5: score each trace with code, no AI needed
+    read_root_run(client, str(results[-1][2]))  # wait until the project and runs exist
+    project_id = client.read_project(project_name=config.TRACE_PROJECT).id
     rows = []
     for q, required, run_id, out in results:
         actual = out["tools_called"]
         ok = required_tools_ok(required, actual)
-        client.create_feedback(run_id, key="required_tools_used", score=int(ok),
+        client.create_feedback(run_id, key="required_tools_used", score=int(ok), session_id=project_id,
                                comment=f"required {required}, called {actual}")
         run = read_root_run(client, str(run_id))
         latency = (run.end_time - run.start_time).total_seconds() if run and run.end_time else None
