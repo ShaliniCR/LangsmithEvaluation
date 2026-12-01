@@ -11,6 +11,8 @@ services:
         sync: false
       - key: LANGSMITH_TRACING
         value: "true"
+      - key: LANGSMITH_PROJECT     # where the deployed API's traces go (Monitoring tab)
+        value: restaurant-agent-prod
       - key: PROD_PROJECT
         value: restaurant-agent-prod
       - key: APP_VERSION
