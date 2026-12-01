@@ -17,7 +17,8 @@ from restaurant_agent.tools import (
 
 
 def _call(tool, **args) -> tuple[dict, str]:
-    return {"name": tool.name, "args": args}, tool.invoke(args)
+    # tool.func: the plain function, so building the golden set never creates stray traces
+    return {"name": tool.name, "args": args}, tool.func(**args)
 
 
 def _case(question, calls, answer, label, why):

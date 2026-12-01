@@ -15,6 +15,15 @@ def test_compare_trap_exists_details_output_does_not_repeat_the_name():
     assert cmp and all("Spice Palace" not in o for o in cmp[0]["inputs"]["tool_outputs"])
 
 
+def test_golden_cases_do_not_create_traces(monkeypatch):
+    from restaurant_agent import tools
+    calls = []
+    for t in tools.ALL_TOOLS:
+        monkeypatch.setattr(type(t), "invoke", lambda self, *a, **k: calls.append(self.name))
+    golden_cases()
+    assert calls == []
+
+
 def test_judge_target_and_agreement():
     target = judge_target(lambda inputs, outputs: {"score": 0, "comment": "harsh"})
     out = target(golden_cases()[0]["inputs"])
