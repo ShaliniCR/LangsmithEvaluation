@@ -83,7 +83,7 @@ def main() -> None:
             "prompt_tokens": getattr(run, "prompt_tokens", None),
             "completion_tokens": getattr(run, "completion_tokens", None),
             "total_tokens": getattr(run, "total_tokens", None),
-            "cost_usd": round(float(run.total_cost), 5) if run and run.total_cost is not None else None,
+            "cost_usd": round(float(run.total_cost), 6) if run and run.total_cost is not None else None,
         })
         print(f"{'PASS' if ok else 'FAIL'} | {len(actual)} calls | {q[:45]:45} | {actual}")
 

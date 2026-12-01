@@ -24,3 +24,6 @@ def test_report_is_rendered_only_from_saved_json(tmp_path, monkeypatch):
 
 def test_number_formatting():
     assert report._fmt(None) == "–" and report._fmt(0.0061) == "0.0061" and report._fmt(0.8) == "0.80"
+    # same precision as the LangSmith UI, so tables match screenshots digit for digit
+    assert report._fmt(0.013771) == "0.01377" and report._fmt(0.0060461) == "0.006046"
+    assert report._fmt(0.0) == "0.00"

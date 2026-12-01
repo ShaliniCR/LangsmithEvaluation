@@ -39,8 +39,8 @@ def project_stats(client, project_name: str, expected_runs: int, wait_s: int = 1
         "prompt_tokens": p.prompt_tokens,
         "completion_tokens": p.completion_tokens,
         "total_tokens": p.total_tokens,
-        "total_cost_usd": round(cost, 5) if cost is not None else None,
-        "cost_per_question_usd": round(cost / n, 5) if cost is not None and n else None,
+        "total_cost_usd": round(cost, 6) if cost is not None else None,
+        "cost_per_question_usd": round(cost / n, 6) if cost is not None and n else None,
         "error_rate": round(float(p.error_rate), 3) if p.error_rate is not None else None,
     }
 

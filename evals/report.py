@@ -26,7 +26,8 @@ def _fmt(v) -> str:
     if v is None:
         return "–"
     if isinstance(v, float):
-        return f"{v:.4f}".rstrip("0").rstrip(".") if v < 0.1 else f"{v:.2f}"
+        # small values (costs) keep 4 significant digits, like the LangSmith UI ($0.01377, $0.006046)
+        return f"{v:.4g}" if v < 0.1 and v != 0 else f"{v:.2f}"
     return str(v)
 
 
@@ -100,10 +101,16 @@ def render() -> str:
 
     lp = load("loop")
     if lp:
-        md += ["## Closing the loop · production → dataset → v1 / v2 / v3", "",
+        versions = " / ".join(e.get("prompt_version", e["experiment"]) for e in lp["experiments"])
+        md += [f"## Closing the loop · production → dataset → {versions}", "",
                f"Flagged runs sent to annotation queue `{lp['queue']}`: {lp['flagged_count']}. "
-               f"Promoted to the dataset (split `production`): {len(lp['added'])}.", ""]
-        md += [f"- {q}" for q in lp["added"]] + [""]
+               f"Dataset now has {lp.get('dataset_size', '–')} examples; promoted from production "
+               f"(split `production`):", ""]
+        md += [f"- {q}" for q in lp.get("production_examples", lp["added"])] + [""]
+        unpromoted = [f for f in lp.get("flagged", []) if f["question"] not in lp.get("production_examples", lp["added"])]
+        if unpromoted:
+            md += ["Still in human review (no reviewed key yet, or a follow-up turn that needs conversation context):", ""]
+            md += [f"- {_short(f['question'], 70)} · failed {', '.join(f['failed'])}" for f in unpromoted] + [""]
         md += [_table(["Experiment", *SCORE_KEYS, "p50 s", "p99 s", "$/question", "Gate"],
                       [[e["experiment"], *[e["scores"].get(k) for k in SCORE_KEYS], e["stats"]["latency_p50_s"],
                         e["stats"]["latency_p99_s"], e["stats"]["cost_per_question_usd"],
