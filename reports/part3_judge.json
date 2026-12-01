@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-01T14:35:57+00:00",
+  "dataset": "restaurant-judge-calibration",
+  "judges": [
+    {
+      "experiment": "judge-v1-no-question-22d210e3",
+      "n": 16,
+      "agreement": 0.812,
+      "too_harsh_rate": 0.188,
+      "too_lenient_rate": 0.0,
+      "disagreements": [
+        "judge=0 human=1: Addresses and phones match; names from the question.",
+        "judge=0 human=1: Names come from the question; every fact matches the tool output.",
+        "judge=0 human=1: Hours and cuisine match; names come from the question."
+      ]
+    },
+    {
+      "experiment": "judge-v2-with-question-955fce78",
+      "n": 16,
+      "agreement": 1.0,
+      "too_harsh_rate": 0.0,
+      "too_lenient_rate": 0.0,
+      "disagreements": []
+    }
+  ],
+  "gate": [
+    {
+      "metric": "agreement",
+      "value": 1.0,
+      "target": ">= 0.9",
+      "pass": true
+    },
+    {
+      "metric": "too_harsh_rate",
+      "value": 0.0,
+      "target": "<= 0.1",
+      "pass": true
+    }
+  ]
+}

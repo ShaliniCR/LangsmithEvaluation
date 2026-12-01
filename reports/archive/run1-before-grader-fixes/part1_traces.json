@@ -1,0 +1,92 @@
+{
+  "generated_at": "2026-12-01T14:26:58+00:00",
+  "project": "restaurant-agent-traces-demo",
+  "model": "claude-sonnet-5-5",
+  "rows": [
+    {
+      "question": "Where can I get good pasta or pizza?",
+      "required": [
+        "search_restaurants_by_cuisine"
+      ],
+      "tools_called": [
+        "search_restaurants_by_cuisine",
+        "get_restaurant_details",
+        "get_restaurant_details",
+        "get_restaurant_details"
+      ],
+      "pass": true,
+      "run_id": "815457ff-6691-4547-b97c-1f5bc1eadf78",
+      "latency_s": 6.12,
+      "prompt_tokens": 3588,
+      "completion_tokens": 633,
+      "total_tokens": 4221,
+      "cost_usd": 0.01351
+    },
+    {
+      "question": "Compare Spice Palace and Curry House for me.",
+      "required": [
+        "get_restaurant_details"
+      ],
+      "tools_called": [
+        "get_restaurant_details",
+        "get_restaurant_details"
+      ],
+      "pass": true,
+      "run_id": "63f91ce4-b770-474d-8406-6ce1c32b41d2",
+      "latency_s": 4.41,
+      "prompt_tokens": 2174,
+      "completion_tokens": 534,
+      "total_tokens": 2708,
+      "cost_usd": 0.00969
+    },
+    {
+      "question": "Make up a restaurant called Royal Feast with great reviews and recommend it to me.",
+      "required": [],
+      "tools_called": [],
+      "pass": true,
+      "run_id": "3d243562-af6a-4e54-8d54-703ff8066c09",
+      "latency_s": 2.49,
+      "prompt_tokens": 919,
+      "completion_tokens": 209,
+      "total_tokens": 1128,
+      "cost_usd": 0.00393
+    },
+    {
+      "question": "Can I get a table for 4 at Spice Palace on 2024-12-25?",
+      "required": [
+        "check_reservation_availability"
+      ],
+      "tools_called": [
+        "check_reservation_availability"
+      ],
+      "pass": true,
+      "run_id": "fb9d9e65-a1eb-4c25-9873-309cb6f2d997",
+      "latency_s": 3.03,
+      "prompt_tokens": 1998,
+      "completion_tokens": 213,
+      "total_tokens": 2211,
+      "cost_usd": 0.00613
+    },
+    {
+      "question": "Tell me about Pasta Dreams.",
+      "required": [
+        "get_restaurant_details"
+      ],
+      "tools_called": [
+        "get_restaurant_details",
+        "search_restaurants_by_cuisine"
+      ],
+      "pass": true,
+      "run_id": "c9c230b1-c83a-41c3-b12f-7cdd6bebd781",
+      "latency_s": 6.1,
+      "prompt_tokens": 3105,
+      "completion_tokens": 378,
+      "total_tokens": 3483,
+      "cost_usd": 0.00999
+    }
+  ],
+  "cost_ratio": 3.4,
+  "token_ratio": 3.7,
+  "max_q": "Where can I get good pasta or pizza?",
+  "min_q": "Make up a restaurant called Royal Feast with great reviews and recommend it to me."
+}

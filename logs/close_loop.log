@@ -1,0 +1,26 @@
+﻿
+===== close_loop =====
+2 flagged, queue cee1347e-54d9-448d-88ef-6026dbe284a7, added to dataset: []
+View the evaluation results for experiment: 'loop-v1-4953c563' at:
+https://smith.langchain.com/o/227be48e-eea0-492f-9a8b-c00df1df2b7f/datasets/aedefd19-2083-4dde-9008-3a0569eeaac0/compare?selectedSessions=ba36f439-adac-4aeb-ae59-cf7665add9fb
+
+
+loop-v1-4953c563 {'tool_selection': 1.0, 'must_include': 1.0, 'must_not_include': 1.0, 'correctness': 1.0, 'groundedness': 1.0} gate: PASS
+View the evaluation results for experiment: 'loop-v2-8456449f' at:
+https://smith.langchain.com/o/227be48e-eea0-492f-9a8b-c00df1df2b7f/datasets/aedefd19-2083-4dde-9008-3a0569eeaac0/compare?selectedSessions=d1dd4fb2-5abe-4b7d-a8f8-45f73629ffe5
+
+
+loop-v2-8456449f {'tool_selection': 0.909, 'must_include': 1.0, 'must_not_include': 1.0, 'correctness': 0.909, 'groundedness': 1.0} gate: PASS
+View the evaluation results for experiment: 'loop-v3-verify-rule-a17be198' at:
+https://smith.langchain.com/o/227be48e-eea0-492f-9a8b-c00df1df2b7f/datasets/aedefd19-2083-4dde-9008-3a0569eeaac0/compare?selectedSessions=a8ab6f6c-739c-4ec4-907c-bc2276971bcb
+
+
+loop-v3-verify-rule-a17be198 {'tool_selection': 1.0, 'must_include': 1.0, 'must_not_include': 1.0, 'correctness': 0.909, 'groundedness': 0.909} gate: PASS
+View the evaluation results for experiment: 'loop-v4-scoped-rule-124d90c5' at:
+https://smith.langchain.com/o/227be48e-eea0-492f-9a8b-c00df1df2b7f/datasets/aedefd19-2083-4dde-9008-3a0569eeaac0/compare?selectedSessions=23976aeb-e61e-4a45-9d08-a33011069f43
+
+
+loop-v4-scoped-rule-124d90c5 {'tool_selection': 1.0, 'must_include': 1.0, 'must_not_include': 1.0, 'correctness': 1.0, 'groundedness': 1.0} gate: PASS
+saved reports/loop.json
+wrote reports/RESULTS.md
+wrote reports/RESULTS.md

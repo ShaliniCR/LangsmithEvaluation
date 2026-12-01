@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-01T14:28:31+00:00",
+  "dataset": "restaurant-judge-calibration",
+  "judges": [
+    {
+      "experiment": "judge-v1-no-question-4a7e8868",
+      "n": 16,
+      "agreement": 1.0,
+      "too_harsh_rate": 0.0,
+      "too_lenient_rate": 0.0,
+      "disagreements": []
+    },
+    {
+      "experiment": "judge-v2-with-question-7afae93a",
+      "n": 16,
+      "agreement": 1.0,
+      "too_harsh_rate": 0.0,
+      "too_lenient_rate": 0.0,
+      "disagreements": []
+    }
+  ],
+  "gate": [
+    {
+      "metric": "agreement",
+      "value": 1.0,
+      "target": ">= 0.9",
+      "pass": true
+    },
+    {
+      "metric": "too_harsh_rate",
+      "value": 0.0,
+      "target": "<= 0.1",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+﻿{
+  "traces": "https://smith.langchain.com/o/227be48e-eea0-492f-9a8b-c00df1df2b7f/projects/p/6da72221-59e3-4bc9-a4b3-e004ca8ae135",
+  "prod": "https://smith.langchain.com/o/227be48e-eea0-492f-9a8b-c00df1df2b7f/projects/p/ec765021-356b-4df8-a4fd-366065c807c2",
+  "dataset": "https://smith.langchain.com/o/227be48e-eea0-492f-9a8b-c00df1df2b7f/datasets/aedefd19-2083-4dde-9008-3a0569eeaac0",
+  "dataset_id": "aedefd19-2083-4dde-9008-3a0569eeaac0",
+  "judge_dataset": "https://smith.langchain.com/o/227be48e-eea0-492f-9a8b-c00df1df2b7f/datasets/83031b7d-cf81-466e-89e3-c8ae7d629867",
+  "judge_dataset_id": "83031b7d-cf81-466e-89e3-c8ae7d629867",
+  "baseline-9fac1d07": "https://smith.langchain.com/o/227be48e-eea0-492f-9a8b-c00df1df2b7f/projects/p/80cdbf5c-d0b2-4079-a3c3-fbd04a6eaae1",
+  "baseline-9fac1d07_id": "80cdbf5c-d0b2-4079-a3c3-fbd04a6eaae1",
+  "v2-stricter-prompt-a3f1aa3e": "https://smith.langchain.com/o/227be48e-eea0-492f-9a8b-c00df1df2b7f/projects/p/f63c842d-c123-4fad-a2aa-b5eb9e454b75",
+  "v2-stricter-prompt-a3f1aa3e_id": "f63c842d-c123-4fad-a2aa-b5eb9e454b75",
+  "judge-v1-no-question-22d210e3": "https://smith.langchain.com/o/227be48e-eea0-492f-9a8b-c00df1df2b7f/projects/p/11f6782b-7ffe-4ea3-b7f5-a3ee0c93be29",
+  "judge-v1-no-question-22d210e3_id": "11f6782b-7ffe-4ea3-b7f5-a3ee0c93be29",
+  "judge-v2-with-question-955fce78": "https://smith.langchain.com/o/227be48e-eea0-492f-9a8b-c00df1df2b7f/projects/p/366e65bc-a970-4dac-a26a-f2f8a334256d",
+  "judge-v2-with-question-955fce78_id": "366e65bc-a970-4dac-a26a-f2f8a334256d",
+  "loop-v1-4953c563": "https://smith.langchain.com/o/227be48e-eea0-492f-9a8b-c00df1df2b7f/projects/p/ba36f439-adac-4aeb-ae59-cf7665add9fb",
+  "loop-v1-4953c563_id": "ba36f439-adac-4aeb-ae59-cf7665add9fb",
+  "loop-v2-8456449f": "https://smith.langchain.com/o/227be48e-eea0-492f-9a8b-c00df1df2b7f/projects/p/d1dd4fb2-5abe-4b7d-a8f8-45f73629ffe5",
+  "loop-v2-8456449f_id": "d1dd4fb2-5abe-4b7d-a8f8-45f73629ffe5",
+  "loop-v3-verify-rule-a17be198": "https://smith.langchain.com/o/227be48e-eea0-492f-9a8b-c00df1df2b7f/projects/p/a8ab6f6c-739c-4ec4-907c-bc2276971bcb",
+  "loop-v3-verify-rule-a17be198_id": "a8ab6f6c-739c-4ec4-907c-bc2276971bcb",
+  "loop-v4-scoped-rule-124d90c5": "https://smith.langchain.com/o/227be48e-eea0-492f-9a8b-c00df1df2b7f/projects/p/23976aeb-e61e-4a45-9d08-a33011069f43",
+  "loop-v4-scoped-rule-124d90c5_id": "23976aeb-e61e-4a45-9d08-a33011069f43",
+  "queue_id": "cee1347e-54d9-448d-88ef-6026dbe284a7",
+  "host": "https://smith.langchain.com"
+}
+Sign in to LangSmith in the browser window if asked. Waiting up to 5 minutes...

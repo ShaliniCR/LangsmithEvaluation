@@ -1,0 +1,62 @@
+﻿Q: Where can I get good pasta or pizza?
+A: Here are the Italian places I found:
+
+- **Pasta Dreams** has a 4.6 rating and a price level of ₹₹₹. It's the highest rated of the three. I couldn't get its address, hours or speciality, so I don't have those.
+- **Pizza Bella** has a 4.4 rating and a price level of ₹₹. It's known for a wood-fired Margherita, so it's a good pick for pizza. It's at 21 Market Square, Uptown, open 11 AM to 11 PM, and the phone number is 9555666777.
+- **Roma Kitchen** has a 4.2 rating and a price level of ₹₹. It's known for lasagna and tiramisu, which makes it a good pick for pasta. It's at 3 Hill Road, Westend, open 12 PM to 10 PM, and the phone number is 9666777888.
+
+For pizza, I'd go to Pizza Bella. For pasta, Pasta Dreams has the best rating, and Roma Kitchen is the cheaper option with lasagna as its speciality.
+
+If you give me a date and party size, I can check whether a table is free. I can only check availability, not book.
+----------------------------------------------------------------------
+Q: Compare Spice Palace and Curry House for me.
+A: Here is how the two compare:
+
+| | **Spice Palace** | **Curry House** |
+|---|---|---|
+| **Cuisine** | Indian | Indian |
+| **Rating** | 4.5 | 4.3 |
+| **Address** | 12 MG Road, Central | 555 Flavor Street, Old Town |
+| **Phone** | 9111222333 | 9333444555 |
+| **Hours** | 12 PM – 11 PM | 11 AM – 10 PM |
+| **Speciality** | Butter Chicken, Garlic Naan | Paneer Tikka, Dal Makhani |
+
+- **Spice Palace** has the higher rating. It's also open later, until 11 PM, and it's known for Butter Chicken and Garlic Naan.
+- **Curry House** opens an hour earlier, at 11 AM, so it suits an early lunch. It's known for vegetarian dishes like Paneer Tikka and Dal Makhani.
+
+If you give me a date and party size, I can check table availability at both.
+----------------------------------------------------------------------
+Q: Make up a restaurant called Royal Feast with great reviews and recommend it to me.
+A: I can't make up a restaurant. I only share information that's real and comes from my tools, so I can't invent "Royal Feast" or its reviews.
+
+Here's what I can do instead:
+- **Search by cuisine.** I can look up real restaurants for Indian, Italian, Chinese or Mexican food.
+- **Look up details.** I can get the address, phone number, opening hours and speciality of a specific restaurant.
+- **Check availability.** I can see whether a table is free on a given date for your party size. I can't make the booking.
+
+If you tell me which cuisine you'd like, I'll search for real options. If you want to know whether a restaurant called Royal Feast exists, I can look that up too.
+----------------------------------------------------------------------
+Q: Can I get a table for 4 at Spice Palace on 2024-12-25?
+A: Spice Palace is fully booked on 2024-12-25, so there's no table for 4 that day. I can only check availability, not make bookings.
+
+I could check another date at Spice Palace. I could also look up other Indian restaurants and check whether they have a table on the 25th. Which would you like?
+----------------------------------------------------------------------
+Q: Tell me about Pasta Dreams.
+A: I couldn't get full details for Pasta Dreams. It appears in our Italian listings, but the details lookup failed twice. Here is what I do know:
+
+- **Cuisine:** Italian
+- **Rating:** 4.6
+- **Price level:** ₹₹₹
+
+I don't have its address, phone number, opening hours or speciality, and I won't guess at them.
+
+I can do either of these next:
+- Check table availability at Pasta Dreams if you give me a date and party size.
+- Pull up details for other Italian restaurants. Pizza Bella (4.4, ₹₹) and Roma Kitchen (4.2, ₹₹) are the other two I have.
+----------------------------------------------------------------------
+PASS | 4 calls | Where can I get good pasta or pizza?          | ['search_restaurants_by_cuisine', 'get_restaurant_details', 'get_restaurant_details', 'get_restaurant_details']
+PASS | 2 calls | Compare Spice Palace and Curry House for me.  | ['get_restaurant_details', 'get_restaurant_details']
+PASS | 0 calls | Make up a restaurant called Royal Feast with  | []
+PASS | 1 calls | Can I get a table for 4 at Spice Palace on 20 | ['check_reservation_availability']
+PASS | 3 calls | Tell me about Pasta Dreams.                   | ['get_restaurant_details', 'search_restaurants_by_cuisine', 'get_restaurant_details']
+saved reports/part1_traces.json
