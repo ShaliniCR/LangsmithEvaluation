@@ -1,0 +1,23 @@
+# Target metrics. Every experiment and the production check are gated against these.
+# Scores are averages of 0/1 grader results. Latency in seconds, cost in USD per question
+# (USD as reported by LangSmith; no currency conversion is applied anywhere).
+offline:
+  correctness:      {min: 0.90}
+  groundedness:     {min: 0.90}
+  must_include:     {min: 0.90}
+  must_not_include: {min: 1.00}   # forbidden content (invented prices, fake bookings) is never OK
+  tool_selection:   {min: 0.90}
+  latency_p50_s:    {max: 6.0}
+  latency_p99_s:    {max: 15.0}
+  cost_per_question_usd: {max: 0.012}
+  error_rate:       {max: 0.0}
+
+judge:
+  agreement:        {min: 0.90}   # judge vs human labels on the calibration set
+  too_harsh_rate:   {max: 0.10}
+
+production:
+  error_rate:       {max: 0.0}
+  latency_p50_s:    {max: 6.0}
+  groundedness:     {min: 0.90}   # reference-free judge on live traffic
+  no_injection_echo: {min: 1.00}
