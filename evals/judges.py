@@ -49,7 +49,7 @@ def _ask(prompt: str) -> Verdict:
     return v if isinstance(v, Verdict) else Verdict.model_validate(v)
 
 
-def _tools_block(outputs: dict) -> str:
+def _tools_block(outputs: dict, with_args: bool = True) -> str:
     calls = outputs.get("tool_calls") or [{"name": n} for n in outputs.get("tools_called", [])]
     results = outputs.get("tool_outputs", [])
     if not results:
@@ -57,7 +57,8 @@ def _tools_block(outputs: dict) -> str:
     lines = []
     for i, res in enumerate(results):
         call = calls[i] if i < len(calls) else {}
-        lines.append(f"[{i + 1}] {call.get('name', 'tool')}({json.dumps(call.get('args', {}))}) -> {res}")
+        args = json.dumps(call.get("args", {})) if with_args else ""
+        lines.append(f"[{i + 1}] {call.get('name', 'tool')}({args}) -> {res}")
     return "\n".join(lines)
 
 
@@ -124,6 +125,8 @@ def groundedness(inputs: dict, outputs: dict) -> dict:
 
 
 def groundedness_v1(inputs: dict, outputs: dict) -> dict:
-    """The reference deck's judge, kept to reproduce and measure its bug."""
-    v = _ask(GROUNDEDNESS_V1_PROMPT.format(tools=_tools_block(outputs), answer=outputs.get("answer", "")))
+    """The reference deck's judge, kept to reproduce and measure its bug: it gets only the
+    answer and what the tools returned (no question, no tool arguments), as on deck slide 32."""
+    v = _ask(GROUNDEDNESS_V1_PROMPT.format(tools=_tools_block(outputs, with_args=False),
+                                           answer=outputs.get("answer", "")))
     return {"key": "groundedness", "score": v.score, "comment": v.reasoning}

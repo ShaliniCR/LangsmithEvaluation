@@ -34,7 +34,7 @@ def test_groundedness_v2_shows_the_question_to_the_judge(fake):
 
 def test_groundedness_v1_reproduces_the_bug_by_hiding_the_question(fake):
     judges.groundedness_v1({"question": Q}, OUT)
-    assert Q not in fake.prompts[0]
+    assert Q not in fake.prompts[0] and "Spice Palace" not in fake.prompts[0].split("ASSISTANT'S ANSWER")[0]
 
 
 def test_correctness_uses_answer_key_and_tool_calls(fake):
