@@ -65,7 +65,8 @@ the agent can be deployed without it.
    fixes it. Both are measured on human labels; only v2 is used after Part 3.
 3. **Margherita decision ("You decide", deck slide 40).** The grader stays strict: the agent
    cannot know prices are missing without looking, so `get_restaurant_details` is required.
-   The regression is fixed in the agent (prompt v3), not by loosening the grader.
+   The regression is fixed in the agent, not by loosening the grader. v3's rule over-applied
+   (it looked up a restaurant the user asked to invent), so v4 = v2 + one scoped rule.
 4. **Reference-free production checks in code.** Online evaluators in the UI need a model key
    stored in LangSmith and cost money per trace; the same checks run in code and are written
    as feedback, so they appear on the runs and in Monitoring › Feedback Scores.

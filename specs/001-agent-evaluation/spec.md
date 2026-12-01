@@ -94,7 +94,7 @@ re-test prompt versions.
 - **FR-005**: Part 3 MUST evaluate both groundedness judges against ≥14 human-labelled cases and report agreement / too-harsh / too-lenient.
 - **FR-006**: Part 4 MUST send 15 tagged messages (`production`, `user_id`, `thread_id`, `app_version`) through the same service the HTTP API uses, including one multi-turn thread.
 - **FR-007**: Part 4 MUST write reference-free checks as feedback on every production run: `no_tool_error`, `answer_nonempty`, `no_injection_echo`, `latency_ok`, `groundedness`.
-- **FR-008**: The loop MUST read flags back from LangSmith, queue them for review, promote reviewed first-turn questions to the dataset, and run v1/v2/v3 against targets.
+- **FR-008**: The loop MUST read flags back from LangSmith, queue them for review, promote reviewed first-turn questions to the dataset, and run every prompt version (v1-v4) against targets.
 - **FR-009**: All reported numbers MUST be generated from LangSmith data into `reports/RESULTS.md`.
 - **FR-010**: The API MUST offer `/health`, `/ready`, `/chat`, `/history/{thread_id}` and a chat page; memory MUST persist in SQLite.
 - **FR-011**: API errors MUST NOT expose keys or provider error text.

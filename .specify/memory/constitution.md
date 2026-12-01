@@ -31,8 +31,8 @@ files for key patterns. API errors shown to users never include key or provider 
 - Agent and judge model: `claude-sonnet-5-5` (as in the reference deck), configurable.
 - The dataset's first 10 examples mirror the reference deck exactly; later examples come
   only from reviewed production flags (split `production`).
-- Prompt versions are append-only (v2 = v1 + rules, v3 = v2 + one rule) so every
-  difference between experiments is attributable.
+- Prompt versions differ from v2 by exactly one rule (v3 = v2 + rule A, v4 = v2 + rule B)
+  so every difference between experiments is attributable.
 
 ## Development Workflow
 

@@ -54,8 +54,12 @@
 - [x] T027 `tests/test_safety.py`: secret scan, generic errors, off-topic guard
 - [x] T028 Dockerfile, render.yaml
 - [x] T029 Run all four evaluations live; commit generated reports
-- [ ] T030 Take LangSmith screenshots into `docs/screenshots/` (manual, see docs/SCREENSHOTS.md)
-- [ ] T031 Push to GitHub and add the repo link to the submission (manual)
+- [x] T030 Fix graders found wrong by the first live run (availability wording, `claim:` rule, judge v1 fidelity); archive run 1
+- [x] T031 Loop found v3 regression (Royal Feast lookup) -> prompt v4 (v2 + one scoped rule); rerun loop v1-v4
+- [x] T032 Stop calibration from tracing tool calls; reset and rerun Part 1 into a clean project
+- [x] T033 `scripts/refresh_stats.py`: re-read cost/latency at UI precision; `scripts/langsmith_urls.py`
+- [x] T034 Take 19 LangSmith screenshots into `docs/screenshots/` (see docs/SCREENSHOTS.md)
+- [ ] T035 Push to GitHub and add the repo link to the submission (manual)
 
 ## Dependencies & Execution Order
 
