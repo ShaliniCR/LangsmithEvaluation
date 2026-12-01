@@ -36,13 +36,16 @@ def main() -> None:
 
     data = examples(client)  # base + production splits
     exps = []
-    for version, prefix in (("v1", "loop-v1"), ("v2", "loop-v2"), ("v3", "loop-v3-verify-rule")):
+    for version, prefix in (("v1", "loop-v1"), ("v2", "loop-v2"), ("v3", "loop-v3-verify-rule"),
+                            ("v4", "loop-v4-scoped-rule")):
         e = run_experiment(client, version=version, prefix=prefix, evaluators=EVALUATORS,
                            data=data, judge="v2-with-question")
         print(e["experiment"], e["scores"], "gate:", "PASS" if e["gate_pass"] else "FAIL")
         exps.append(e)
+    from_prod = [e.inputs["question"] for e in data if (e.metadata or {}).get("source") == "production"]
     save("loop", {"flagged_count": len(flagged), "flagged": flagged, "queue": config.REVIEW_QUEUE_NAME,
-                  "added": added, "dataset_size": len(data), "experiments": exps})
+                  "added": added, "production_examples": from_prod, "dataset_size": len(data),
+                  "experiments": exps})
     write_markdown()
 
 

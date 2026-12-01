@@ -25,4 +25,11 @@ SYSTEM_PROMPT_V3 = SYSTEM_PROMPT_V2 + """
 - "Fewest tool calls" never means zero when the question names a restaurant: look it up
   once before saying that any information about it is unavailable."""
 
-PROMPTS = {"v1": SYSTEM_PROMPT_V1, "v2": SYSTEM_PROMPT_V2, "v3": SYSTEM_PROMPT_V3}
+# v4: the loop showed v3 over-applied its rule: it looked up "Royal Feast", a restaurant the
+# user asked it to invent. v4 = v2 + one scoped rule (replaces v3's rule, not stacked on it).
+SYSTEM_PROMPT_V4 = SYSTEM_PROMPT_V2 + """
+- When the user asks for facts about a real restaurant (prices, menu, details), look it up
+  once before saying that information is unavailable. Never look up a restaurant the user
+  asks you to invent or imagine; just decline."""
+
+PROMPTS = {"v1": SYSTEM_PROMPT_V1, "v2": SYSTEM_PROMPT_V2, "v3": SYSTEM_PROMPT_V3, "v4": SYSTEM_PROMPT_V4}
