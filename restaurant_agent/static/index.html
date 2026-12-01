@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurant Agent</title>
+<style>
+  :root { --bg:#f6f3ec; --ink:#1b2340; --muted:#5b6275; --card:#e9e5da; --accent:#0e7a63; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151c33; --ink:#f3efe6; --muted:#aab0c2; --card:#222b48; --accent:#6fd0b8; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:24px 16px; }
+  h1 { font-size:1.4rem; margin:0 0 4px; } p.sub { color:var(--muted); margin:0 0 16px; }
+  #log { display:flex; flex-direction:column; gap:10px; min-height:40vh; }
+  .m { padding:10px 14px; border-radius:12px; max-width:85%; white-space:pre-wrap; }
+  .user { align-self:flex-end; background:var(--accent); color:var(--bg); }
+  .assistant { align-self:flex-start; background:var(--card); }
+  form { display:flex; gap:8px; margin-top:16px; }
+  input { flex:1; padding:10px; border-radius:10px; border:1px solid var(--muted); background:transparent; color:var(--ink); }
+  button { padding:10px 14px; border-radius:10px; border:0; background:var(--accent); color:var(--bg); cursor:pointer; }
+  small { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Restaurant Agent</h1>
+  <p class="sub">Indian, Italian, Chinese or Mexican. Reload the page: the conversation stays.</p>
+  <div id="log"></div>
+  <form id="f"><input id="q" placeholder="Where can I get good pasta?" autocomplete="off"><button>Send</button></form>
+  <p><small id="meta"></small> · <a href="#" id="new">New conversation</a></p>
+</main>
+<script>
+  const log = document.getElementById('log');
+  const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const set = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  let thread = get('thread_id') || crypto.randomUUID();
+  set('thread_id', thread);
+  const show = (role, text) => { const d = document.createElement('div'); d.className = 'm ' + role; d.textContent = text; log.appendChild(d); };
+  const meta = () => document.getElementById('meta').textContent = 'thread ' + thread.slice(0, 8);
+  async function load() {
+    log.innerHTML = ''; meta();
+    const r = await fetch('/history/' + thread);
+    if (r.ok) (await r.json()).messages.forEach(m => show(m.role, m.content));
+  }
+  document.getElementById('f').onsubmit = async e => {
+    e.preventDefault();
+    const q = document.getElementById('q'); const text = q.value.trim(); if (!text) return;
+    q.value = ''; show('user', text);
+    const wait = document.createElement('div'); wait.className = 'm assistant'; wait.textContent = 'Thinking…';
+    log.appendChild(wait);
+    // free hosting sleeps when idle: after 4 s, say so instead of looking frozen
+    const slow = setTimeout(() => wait.textContent = 'Waking up the server (first request can take ~30 s)…', 4000);
+    let reply;
+    for (let attempt = 0; attempt < 2 && !reply; attempt++) {
+      try {
+        const r = await fetch('/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, thread_id: thread, user_id: 'web' }) });
+        const body = await r.json().catch(() => ({}));
+        reply = r.ok ? body.answer : (body.detail && typeof body.detail === 'string' ? body.detail : 'Something went wrong. Please try again.');
+      } catch { if (attempt === 1) reply = 'Could not reach the server. Please try again.'; }
+    }
+    clearTimeout(slow); wait.remove(); show('assistant', reply);
+  };
+  document.getElementById('new').onclick = e => { e.preventDefault(); thread = crypto.randomUUID(); set('thread_id', thread); load(); };
+  load();
+</script>
+</body>
+</html>
